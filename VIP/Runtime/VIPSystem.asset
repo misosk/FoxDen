@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: VIPSystem
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 90e6a945451d3c348a1419c0acf26c9f,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: a37286b726efed64b8bd6e5571d847c5,
     type: 2}
   udonAssembly: 
   assemblyError: 
