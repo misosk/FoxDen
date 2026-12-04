@@ -66,9 +66,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>Karszo</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>Yuk\u0131ne</noparse>\n<noparse>rnr321</noparse>\n<noparse>Glitch
-    The Fox</noparse>\n<noparse>nanuk007</noparse>\n<noparse>CitricCanine</noparse>\n<noparse>LukeStars</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Azurefi</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
-    BIG PPs</b></color></size>\n<color=#FFC233>\u2014\u2014\u2014</color>\n<color=#FFF0CC><noparse>Yukine</noparse>\n</color>\n<size=140%><color=#40E0FF><b>Staff</b></color></size>\n<color=#40E0FF>\u2014\u2014\u2014</color>\n<color=#CFF7FF><noparse>NoobyMcNoot</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>rnr321</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Xaint</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=110%><color=#40E0FF><b>Security</b></color></size>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>miso-vr</noparse>\n<noparse>untld-2232</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>NinaV2</noparse>\n<noparse>TimmyTheWho</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Joy
+  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>Yuk\u0131ne</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Xaint</noparse>\n<noparse>Azurefi</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
+    BIG PPs</b></color></size>\n<color=#FFC233>\u2014\u2014\u2014</color>\n<color=#FFF0CC><noparse>Yukine</noparse>\n</color>\n<size=140%><color=#40E0FF><b>Staff</b></color></size>\n<color=#40E0FF>\u2014\u2014\u2014</color>\n<color=#CFF7FF><noparse>NoobyMcNoot</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>Joy
+    \u02C4\u11BA\u02C4</noparse>\n<noparse>rnr321</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Xaint</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=110%><color=#40E0FF><b>Security</b></color></size>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>miso-vr</noparse>\n<noparse>untld-2232</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>NinaV2</noparse>\n<noparse>TimmyTheWho</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>Glitch The Fox</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=140%><color=#FF59EB><b>Partners</b></color></size>\n<color=#FF59EB>\u2014\u2014\u2014</color>\n<color=#FFD6FA><noparse>Szeb</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>NinaV2</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>Fiend</noparse>\n<noparse>3ito</noparse>\n<noparse>xXAshkaXx</noparse>\n</color>"
   m_isRightToLeft: 0
@@ -409,15 +409,9 @@ MonoBehaviour:
   vipsTitle: VIPs
   vipsColor: {r: 1, g: 0.3, b: 0.36, a: 1}
   vips:
-  - Karszo
-  - "Cr\u043E\u043Ek"
   - "Yuk\u0131ne"
-  - rnr321
-  - Glitch The Fox
   - nanuk007
-  - CitricCanine
-  - LukeStars
-  - xXAshkaXx
+  - Xaint
   - Azurefi
   - miso-vr
   - Namelesz93
@@ -430,6 +424,7 @@ MonoBehaviour:
   staff:
   - NoobyMcNoot
   - "Cr\u043E\u043Ek"
+  - "Joy \u02C4\u11BA\u02C4"
   - rnr321
   - nanuk007
   - Xaint
@@ -618,9 +613,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>Karszo</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>Yuk\u0131ne</noparse>\n<noparse>rnr321</noparse>\n<noparse>Glitch
-    The Fox</noparse>\n<noparse>nanuk007</noparse>\n<noparse>CitricCanine</noparse>\n<noparse>LukeStars</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Azurefi</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
-    BIG PPs</b></color></size>\n<color=#FFC233>\u2014\u2014\u2014</color>\n<color=#FFF0CC><noparse>Yukine</noparse>\n</color>\n<size=140%><color=#40E0FF><b>Staff</b></color></size>\n<color=#40E0FF>\u2014\u2014\u2014</color>\n<color=#CFF7FF><noparse>NoobyMcNoot</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>rnr321</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Xaint</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=110%><color=#40E0FF><b>Security</b></color></size>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>miso-vr</noparse>\n<noparse>untld-2232</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>NinaV2</noparse>\n<noparse>TimmyTheWho</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Joy
+  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>Yuk\u0131ne</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Xaint</noparse>\n<noparse>Azurefi</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
+    BIG PPs</b></color></size>\n<color=#FFC233>\u2014\u2014\u2014</color>\n<color=#FFF0CC><noparse>Yukine</noparse>\n</color>\n<size=140%><color=#40E0FF><b>Staff</b></color></size>\n<color=#40E0FF>\u2014\u2014\u2014</color>\n<color=#CFF7FF><noparse>NoobyMcNoot</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>Joy
+    \u02C4\u11BA\u02C4</noparse>\n<noparse>rnr321</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Xaint</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=110%><color=#40E0FF><b>Security</b></color></size>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>miso-vr</noparse>\n<noparse>untld-2232</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>NinaV2</noparse>\n<noparse>TimmyTheWho</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>Glitch The Fox</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=140%><color=#FF59EB><b>Partners</b></color></size>\n<color=#FF59EB>\u2014\u2014\u2014</color>\n<color=#FFD6FA><noparse>Szeb</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>NinaV2</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>Fiend</noparse>\n<noparse>3ito</noparse>\n<noparse>xXAshkaXx</noparse>\n</color>"
   m_isRightToLeft: 0
