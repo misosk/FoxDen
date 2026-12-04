@@ -71,6 +71,8 @@ public class VIPSystem : UdonSharpBehaviour
     public VRCUrl remoteVipUrl = new VRCUrl("https://misosk.github.io/FoxDen/files/vip.txt");
     public VRCUrl remoteStaffUrl = new VRCUrl("https://misosk.github.io/FoxDen/files/staff.txt");
     public float retryDelay = 10f;
+    [Tooltip("How often the lists are downloaded again while the world runs (seconds). 0 = only once at start. VRChat needs at least 5 s between string downloads.")]
+    public float reloadIntervalSeconds = 900f;
 
     private string[] vipNames;
     private string[] StaffNames;
@@ -101,15 +103,24 @@ public class VIPSystem : UdonSharpBehaviour
         // Evaluate local player status from offline lists first
         EvaluatePlayer();
 
-        // Begin async fetch from GitHub Pages
-        if (useRemoteUrls)
-        {
-            if (remoteVipUrl != null && !string.IsNullOrEmpty(remoteVipUrl.Get()))
-                VRCStringDownloader.LoadUrl(remoteVipUrl, (IUdonEventReceiver)(Component)this);
+        // Begin async fetch from GitHub Pages, then repeat every reloadIntervalSeconds
+        _ReloadRemote();
+    }
 
-            if (remoteStaffUrl != null && !string.IsNullOrEmpty(remoteStaffUrl.Get()))
-                VRCStringDownloader.LoadUrl(remoteStaffUrl, (IUdonEventReceiver)(Component)this);
-        }
+    // Downloads vip.txt / staff.txt and schedules the next download.
+    // A failed download keeps the previous list (OnStringLoadError does not touch it).
+    public void _ReloadRemote()
+    {
+        if (!useRemoteUrls) return;
+
+        if (remoteVipUrl != null && !string.IsNullOrEmpty(remoteVipUrl.Get()))
+            VRCStringDownloader.LoadUrl(remoteVipUrl, (IUdonEventReceiver)(Component)this);
+
+        if (remoteStaffUrl != null && !string.IsNullOrEmpty(remoteStaffUrl.Get()))
+            VRCStringDownloader.LoadUrl(remoteStaffUrl, (IUdonEventReceiver)(Component)this);
+
+        if (reloadIntervalSeconds > 0f)
+            SendCustomEventDelayedSeconds(nameof(_ReloadRemote), reloadIntervalSeconds);
     }
 
     // Called when a string URL download finishes successfully
