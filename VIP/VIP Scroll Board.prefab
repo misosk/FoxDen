@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>nanuk007</noparse>\n<noparse>NEAsMoM23</noparse>\n<noparse>Azurefi</noparse>\n<noparse>Yuk\u0131ne</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n<noparse>Kronix\uFF3E</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
+  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>NEAsMoM23</noparse>\n<noparse>Kronix\uFF3E</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Azurefi</noparse>\n<noparse>Yuk\u0131ne</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
     BIG PPs</b></color></size>\n<color=#FFC233>\u2014\u2014\u2014</color>\n<color=#FFF0CC><noparse>Yukine</noparse>\n</color>\n<size=140%><color=#40E0FF><b>Staff</b></color></size>\n<color=#40E0FF>\u2014\u2014\u2014</color>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>gnarcakes</noparse>\n<noparse>NoobyMcNoot</noparse>\n<noparse>Xaint</noparse>\n</color>\n<size=110%><color=#40E0FF><b>Security</b></color></size>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>miso-vr</noparse>\n<noparse>untld-2232</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>NinaV2</noparse>\n<noparse>TimmyTheWho</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>Glitch The Fox</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=140%><color=#FF59EB><b>Partners</b></color></size>\n<color=#FF59EB>\u2014\u2014\u2014</color>\n<color=#FFD6FA><noparse>Szeb</noparse>\n<noparse>Joy
@@ -409,13 +409,13 @@ MonoBehaviour:
   vipsTitle: VIPs
   vipsColor: {r: 1, g: 0.3, b: 0.36, a: 1}
   vips:
-  - nanuk007
   - NEAsMoM23
+  - "Kronix\uFF3E"
+  - nanuk007
   - Azurefi
   - "Yuk\u0131ne"
   - miso-vr
   - Namelesz93
-  - "Kronix\uFF3E"
   bigTitle: Active BIG PPs
   bigColor: {r: 1, g: 0.76, b: 0.2, a: 1}
   activeBigPPs:
@@ -614,7 +614,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>nanuk007</noparse>\n<noparse>NEAsMoM23</noparse>\n<noparse>Azurefi</noparse>\n<noparse>Yuk\u0131ne</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n<noparse>Kronix\uFF3E</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
+  m_text: "<size=140%><color=#FF4C5C><b>VIPs</b></color></size>\n<color=#FF4C5C>\u2014\u2014\u2014</color>\n<color=#FFD2D6><noparse>NEAsMoM23</noparse>\n<noparse>Kronix\uFF3E</noparse>\n<noparse>nanuk007</noparse>\n<noparse>Azurefi</noparse>\n<noparse>Yuk\u0131ne</noparse>\n<noparse>miso-vr</noparse>\n<noparse>Namelesz93</noparse>\n</color>\n<size=140%><color=#FFC233><b>Active
     BIG PPs</b></color></size>\n<color=#FFC233>\u2014\u2014\u2014</color>\n<color=#FFF0CC><noparse>Yukine</noparse>\n</color>\n<size=140%><color=#40E0FF><b>Staff</b></color></size>\n<color=#40E0FF>\u2014\u2014\u2014</color>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>gnarcakes</noparse>\n<noparse>NoobyMcNoot</noparse>\n<noparse>Xaint</noparse>\n</color>\n<size=110%><color=#40E0FF><b>Security</b></color></size>\n<color=#CFF7FF><noparse>nanuk007</noparse>\n<noparse>rnr321</noparse>\n<noparse>miso-vr</noparse>\n<noparse>untld-2232</noparse>\n<noparse>Cr\u043E\u043Ek</noparse>\n<noparse>CopperTFox</noparse>\n<noparse>NinaV2</noparse>\n<noparse>TimmyTheWho</noparse>\n<noparse>xXAshkaXx</noparse>\n<noparse>Joy
     \u02C4\u11BA\u02C4</noparse>\n<noparse>Glitch The Fox</noparse>\n<noparse>gnarcakes</noparse>\n</color>\n<size=140%><color=#FF59EB><b>Partners</b></color></size>\n<color=#FF59EB>\u2014\u2014\u2014</color>\n<color=#FFD6FA><noparse>Szeb</noparse>\n<noparse>Joy
