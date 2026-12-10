@@ -84,6 +84,7 @@ public class YukineHeadIcon : UdonSharpBehaviour
     // ---- sieť -------------------------------------------------------------
     [UdonSynced] private Vector3 _syncedOffset;
     [UdonSynced] private bool _syncedDocked;
+    [UdonSynced] private bool _syncedCustom;   // true = offset si cieľ naozaj posunul sám
 
     // ---- stav -------------------------------------------------------------
     private Vector3 _offset;
@@ -91,13 +92,13 @@ public class YukineHeadIcon : UdonSharpBehaviour
     private bool _localIsTarget;
     private bool _wasHeld;
     private bool _handleActive;
-    private Vector3 _vel;
     private Quaternion _fixedRotation;
     private Vector3 _fallbackShelfPosition;
     private VRCPlayerApi[] _playerBuffer = new VRCPlayerApi[1];
     private bool _offsetIsCustom;      // true az ked si hrac ikonku sam potiahol
     private bool _isDocked;            // true = ciel ju odlozil na shelfAnchor
     private float _debugTimer;
+    private float _nextRescan;         // poistka: hľadanie cieľa, kým žiadny nie je
 
     void Start()
     {
@@ -105,6 +106,7 @@ public class YukineHeadIcon : UdonSharpBehaviour
         _syncedOffset = defaultHeadOffset;
         _isDocked = false;
         _syncedDocked = false;
+        _syncedCustom = false;
 
         if (follower == null) follower = transform;
         _fallbackShelfPosition = follower.position;
@@ -114,22 +116,28 @@ public class YukineHeadIcon : UdonSharpBehaviour
         VRCPlayerApi local = Networking.LocalPlayer;
         _localIsTarget = local != null && (debugTreatLocalPlayerAsTarget || IsTargetName(local.displayName));
 
-        RescanPlayers();
+        RescanPlayers(-1);
         SetHandleActive(false);
 
         if (_target == null)
             follower.position = ShelfPosition();
     }
 
-    public override void OnPlayerJoined(VRCPlayerApi player) { RescanPlayers(); }
-    public override void OnPlayerLeft(VRCPlayerApi player) { RescanPlayers(); }
+    public override void OnPlayerJoined(VRCPlayerApi player) { RescanPlayers(-1); }
+
+    public override void OnPlayerLeft(VRCPlayerApi player)
+    {
+        // Počas tohto eventu je odchádzajúci hráč ešte v zozname, preto ho treba preskočiť.
+        RescanPlayers(Utilities.IsValid(player) ? player.playerId : -1);
+    }
 
     public override void OnDeserialization()
     {
         _offset = _syncedOffset;
         _isDocked = _syncedDocked;
-        _offsetIsCustom = true;   // owner uz offset nastavil, default sa nepouziva
-        _vel = Vector3.zero;
+        // Kto príde neskôr, dostane stav aj vtedy, keď ikonku nikto neposunul. Vtedy musí
+        // ostať odstup prepočítaný podľa avatara, inak ikonka skončí v hlave.
+        _offsetIsCustom = _syncedCustom;
     }
 
     /// <summary>
@@ -142,6 +150,12 @@ public class YukineHeadIcon : UdonSharpBehaviour
         if (follower == null) return;
 
         bool hasTarget = _target != null && _target.IsValid();
+        if (!hasTarget && Time.time >= _nextRescan)
+        {
+            _nextRescan = Time.time + 2f;
+            RescanPlayers(-1);
+            hasTarget = _target != null && _target.IsValid();
+        }
         if (!hasTarget)
         {
             // Nikto - vraciame sa na poličku.
@@ -164,11 +178,7 @@ public class YukineHeadIcon : UdonSharpBehaviour
         {
             // Chytenie odlepí ikonku z poličky. Sieťový stav publikujeme až pri
             // pustení, rovnako ako offset, aby sme neposielali zmenu každý frame.
-            if (!_wasHeld && _isDocked)
-            {
-                _isDocked = false;
-                _vel = Vector3.zero;
-            }
+            if (!_wasHeld && _isDocked) _isDocked = false;
 
             // Počas držania vedie úchyt - offset čítame z neho.
             Vector3 raw = grabHandle.transform.position - headPos;
@@ -186,11 +196,7 @@ public class YukineHeadIcon : UdonSharpBehaviour
             if (_wasHeld)
             {
                 _isDocked = ShouldSnapToShelf();
-                if (_isDocked)
-                {
-                    follower.position = ShelfPosition();
-                    _vel = Vector3.zero;
-                }
+                if (_isDocked) follower.position = ShelfPosition();
                 PublishState();
             }
 
@@ -211,15 +217,12 @@ public class YukineHeadIcon : UdonSharpBehaviour
 
     private void MoveTowards(Vector3 targetPos, float smoothTime)
     {
-        if ((follower.position - targetPos).sqrMagnitude < deadZone * deadZone)
-        {
-            _vel = Vector3.zero;
-            return;
-        }
-        // Lokálna kópia kvôli ref - UdonSharp má s ref na pole rád problémy.
-        Vector3 vel = _vel;
-        follower.position = Vector3.SmoothDamp(follower.position, targetPos, ref vel, smoothTime);
-        _vel = vel;
+        if ((follower.position - targetPos).sqrMagnitude < deadZone * deadZone) return;
+
+        // Nie Vector3.SmoothDamp: v Udone sa rýchlosť z ref parametra neuloží, takže čím
+        // vyššie FPS, tým pomalšie sa ikonka hýbala a za hráčom sa vliekla celé metre.
+        float step = 1f - Mathf.Exp(-2f * Time.deltaTime / Mathf.Max(smoothTime, 0.01f));
+        follower.position = Vector3.Lerp(follower.position, targetPos, step);
     }
 
     private Vector3 RotatedHandleOffset()
@@ -311,6 +314,7 @@ public class YukineHeadIcon : UdonSharpBehaviour
             Networking.SetOwner(local, gameObject);
         _syncedOffset = _offset;
         _syncedDocked = _isDocked;
+        _syncedCustom = _offsetIsCustom;
         RequestSerialization();
     }
 
@@ -322,7 +326,7 @@ public class YukineHeadIcon : UdonSharpBehaviour
         grabHandle.SetActive(active);
     }
 
-    private void RescanPlayers()
+    private void RescanPlayers(int leavingPlayerId)
     {
         _target = null;
 
@@ -335,10 +339,12 @@ public class YukineHeadIcon : UdonSharpBehaviour
         for (int i = 0; i < players.Length; i++)
         {
             VRCPlayerApi p = players[i];
-            if (p == null || !p.IsValid()) continue;
+            if (p == null || !p.IsValid() || p.playerId == leavingPlayerId) continue;
 
             if (debugTreatLocalPlayerAsTarget && p.isLocal) { _target = p; break; }
-            if (IsTargetName(p.displayName)) { _target = p; break; }
+            // Po rýchlom rejoine môže byť v inštancii chvíľu aj stará relácia - berie sa najnovšia.
+            if (IsTargetName(p.displayName) && (_target == null || p.playerId > _target.playerId))
+                _target = p;
         }
 
         VRCPlayerApi local = Networking.LocalPlayer;

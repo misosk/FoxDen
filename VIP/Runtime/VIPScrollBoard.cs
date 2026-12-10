@@ -1,6 +1,7 @@
 using TMPro;
 using UdonSharp;
 using UnityEngine;
+using VRC.SDKBase;
 
 /// <summary>
 /// Credits board: name lists grouped into sections, scrolling bottom to top in an endless loop.
@@ -52,13 +53,9 @@ public class VIPScrollBoard : UdonSharpBehaviour
     public RectTransform textARect;
     public RectTransform textBRect;
 
-    private float _offset;
-
     private void Start()
     {
         Rebuild();
-        // Start with the first title already visible in the lower half of the board.
-        _offset = -viewport.rect.height * 0.5f;
     }
 
     private void Update()
@@ -68,12 +65,13 @@ public class VIPScrollBoard : UdonSharpBehaviour
         if (height <= 0f) return;
         float period = Mathf.Max(height + loopGap, viewport.rect.height);
 
-        _offset += scrollSpeed * Time.deltaTime;
-        if (_offset >= period) _offset -= period;
+        // The position depends only on the server clock, so every player sees the same names at the same moment.
+        // Floor instead of %, so a negative server time still gives a position inside the loop.
+        double travelled = Networking.GetServerTimeInSeconds() * scrollSpeed;
+        float offset = (float)(travelled - System.Math.Floor(travelled / period) * period);
 
-        content.anchoredPosition = new Vector2(0f, _offset);
-        // While the offset is negative, textB stands in for the end of the previous loop.
-        textBRect.anchoredPosition = new Vector2(0f, _offset < 0f ? period : -period);
+        content.anchoredPosition = new Vector2(0f, offset);
+        textBRect.anchoredPosition = new Vector2(0f, -period);
     }
 
     /// <summary>Writes the arrays into both texts. Also used by the editor inspector for preview.</summary>

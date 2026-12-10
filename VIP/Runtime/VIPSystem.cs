@@ -85,6 +85,7 @@ public class VIPSystem : UdonSharpBehaviour
     private bool _localIsVip = false;
     private bool _localJoined = false;
     private bool _vipSpawnScheduled = false;
+    private bool _joinTeleportDone = false;
     private bool _personalSpawnAnnounced = false;
 
     private void Start()
@@ -240,11 +241,18 @@ public class VIPSystem : UdonSharpBehaviour
     // The VIP check can finish before or after the join (offline list vs. remote list), so both paths call this.
     private void TryScheduleVipSpawn()
     {
-        if (_vipSpawnScheduled || !_localIsVip || !_localJoined) return;
+        if (_vipSpawnScheduled || _joinTeleportDone || !_localIsVip || !_localJoined) return;
         if (!Utilities.IsValid(GetSpawnTarget(Networking.LocalPlayer))) return;
 
         _vipSpawnScheduled = true;
-        SendCustomEventDelayedSeconds(nameof(_TeleportToVipSpawn), vipSpawnDelay);
+        SendCustomEventDelayedSeconds(nameof(_JoinTeleport), vipSpawnDelay);
+    }
+
+    // The join teleport can also be triggered from outside (a menu script calling _TeleportToVipSpawn);
+    // whoever comes first wins, the player is never moved twice.
+    public void _JoinTeleport()
+    {
+        if (!_joinTeleportDone) _TeleportToVipSpawn();
     }
 
     public void _TeleportToVipSpawn()
@@ -256,6 +264,7 @@ public class VIPSystem : UdonSharpBehaviour
         if (!Utilities.IsValid(target)) return;
 
         player.TeleportTo(target.position, target.rotation);
+        _joinTeleportDone = true;
 
         // Only the first personal-spawn teleport announces itself, not later respawns.
         if (target == personalSpawnPoint && !_personalSpawnAnnounced && Utilities.IsValid(personalSpawnListener))
